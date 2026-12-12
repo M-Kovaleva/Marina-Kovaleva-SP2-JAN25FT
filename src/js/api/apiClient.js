@@ -38,6 +38,8 @@ function getHeaders(includeAuth = false) {
 }
 
 // Fetch wrapper
+/** How long a request may take before it is cancelled, in milliseconds */
+const TIMEOUT_MS = 10000;
 
 /**
  * Reads the response body as JSON.
@@ -62,16 +64,20 @@ async function readJson(response) {
  * @param {Object} options - Fetch options + includeAuth flag
  * @param {boolean} [options.includeAuth] - Add the Authorization header
  * @param {Object} [options.headers] - Extra headers, merged with the default ones
+ * @param {AbortSignal} [options.signal] - Signal to cancel the request
  * @returns {Promise<Object>} - API response data
  */
 async function apiFetch(endpoint, options = {}) {
   const url = `${API_BASE_URL}${endpoint}`;
+  const { includeAuth = false, headers = {}, signal, ...fetchOptions } = options;
 
-  const { includeAuth = false, headers = {}, ...fetchOptions } = options;
+  // Cancel the request after TIMEOUT_MS, or earlier if the caller aborts it
+  const timeout = AbortSignal.timeout(TIMEOUT_MS);
 
   const config = {
     ...fetchOptions,
     headers: { ...getHeaders(includeAuth), ...headers },
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
   };
 
   try {
@@ -96,6 +102,9 @@ async function apiFetch(endpoint, options = {}) {
 
     return data;
   } catch (error) {
+    if (error.name === 'TimeoutError') {
+      throw new Error('The server is taking too long. Please try again.');
+    }
     console.error(`API Error [${endpoint}]:`, error.message);
     throw error;
   }
