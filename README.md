@@ -75,6 +75,8 @@ Based on teacher feedback on the Semester Project 2 submission.
 | `apiFetch` merges custom headers instead of overwriting them | [ac49057](https://github.com/M-Kovaleva/Marina-Kovaleva-SP2-JAN25FT/commit/ac49057971ba604df0bdcece977c2202b9e40c4d) |
 | `apiFetch` handles empty or invalid JSON responses | [b524616](https://github.com/M-Kovaleva/Marina-Kovaleva-SP2-JAN25FT/commit/b5246167e34ba1809f7cabd4043cf5e5bdbe6e97) |
 | `apiFetch` cancels requests after 10 seconds and accepts an `AbortSignal` | [afad5ae](https://github.com/M-Kovaleva/Marina-Kovaleva-SP2-JAN25FT/commit/afad5ae602c89e77305e58907e2823d7f6e973c9) |
+| Google Fonts load with `<link>` tags in `<head>` instead of a CSS `@import` | [c687a54](https://github.com/M-Kovaleva/Marina-Kovaleva-SP2-JAN25FT/commit/c687a54b7d5895b4ca911586d7439106bec477b6) |
+| Register form resets its loading state before the redirect | [5ac7359](https://github.com/M-Kovaleva/Marina-Kovaleva-SP2-JAN25FT/commit/5ac73593704155a1eb853f8bfb76e75455df16aa) |
 
 ---
 
