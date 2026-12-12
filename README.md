@@ -64,6 +64,20 @@ A single-page auction web application where Noroff students can list items, plac
   
 ---
 
+## Improvements (Portfolio 2, December 2026)
+
+Based on teacher feedback on the Semester Project 2 submission.
+
+| Improvement | Commit |
+| --- | --- |
+| Figma prototype and style guide are now open to anyone with the link | — (sharing setting) |
+| README screenshot optimised from 1.63 MB PNG to a 120 KB WebP | [5ac899f](https://github.com/M-Kovaleva/Marina-Kovaleva-SP2-JAN25FT/commit/5ac899f9064185eb218ddabf26d9acaf72916bf0) |
+| `apiFetch` merges custom headers instead of overwriting them | [ac49057](https://github.com/M-Kovaleva/Marina-Kovaleva-SP2-JAN25FT/commit/ac49057971ba604df0bdcece977c2202b9e40c4d) |
+| `apiFetch` handles empty or invalid JSON responses | [b524616](https://github.com/M-Kovaleva/Marina-Kovaleva-SP2-JAN25FT/commit/b5246167e34ba1809f7cabd4043cf5e5bdbe6e97) |
+| `apiFetch` cancels requests after 10 seconds and accepts an `AbortSignal` | [afad5ae](https://github.com/M-Kovaleva/Marina-Kovaleva-SP2-JAN25FT/commit/afad5ae602c89e77305e58907e2823d7f6e973c9) |
+
+---
+
 ## Future Improvements
 - Filter by categories
 - Bid History Pagination - add pagination or infinite scroll to bid history on popular listings with many bids
