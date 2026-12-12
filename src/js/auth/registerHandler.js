@@ -3,13 +3,18 @@
 import { register, login } from '../api/apiClient.js';
 import { saveAuth } from './storage.js';
 import { syncUserFromProfile } from './userSync.js';
-import { validateRegisterForm, clearFormErrors, showValidationErrors } from '../utils/validation.js';
+import {
+  validateRegisterForm,
+  clearFormErrors,
+  showValidationErrors,
+} from '../utils/validation.js';
 import { showFormError, hideFormError, setFormLoading } from '../utils/formState.js';
 import { updateNavAuth } from '../components/Nav.js';
 import { showSuccessToast } from '../utils/toast.js';
 import { navigateTo } from '../router/router.js';
 
 const REDIRECT_DELAY_MS = 1500;
+const BUTTON_LABELS = { busy: 'Creating account...', idle: 'Create account' };
 
 //Initialize register form handler - call this in RegisterView.init()
 export function initRegisterHandler() {
@@ -37,7 +42,7 @@ export function initRegisterHandler() {
       return;
     }
 
-    setFormLoading(form, true, { busy: 'Creating account...', idle: 'Create account' });
+    setFormLoading(form, true, BUTTON_LABELS);
 
     try {
       // Create the account
@@ -62,10 +67,14 @@ export function initRegisterHandler() {
 
       // Show success and redirect
       showSuccessToast('Account created.');
-      setTimeout(() => navigateTo('/'), REDIRECT_DELAY_MS);
+      // Reset the button before leaving, so the form never stays stuck in loading
+      setTimeout(() => {
+        setFormLoading(form, false, BUTTON_LABELS);
+        navigateTo('/');
+      }, REDIRECT_DELAY_MS);
     } catch (error) {
       showFormError(errorContainer, error.message);
-      setFormLoading(form, false, { busy: 'Creating account...', idle: 'Create account' });
+      setFormLoading(form, false, BUTTON_LABELS);
     }
   });
 }
