@@ -38,6 +38,24 @@ function getHeaders(includeAuth = false) {
 }
 
 // Fetch wrapper
+
+/**
+ * Reads the response body as JSON.
+ * Returns null for an empty body or a body that is not valid JSON
+ * (for example an HTML error page from a proxy).
+ * @param {Response} response - Fetch response
+ * @returns {Promise<Object|null>} Parsed body or null
+ */
+async function readJson(response) {
+  const text = await response.text();
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Universal fetch wrapper with error handling
  * @param {string} endpoint - API endpoint
@@ -64,11 +82,16 @@ async function apiFetch(endpoint, options = {}) {
       return { data: null, meta: {} };
     }
 
-    const data = await response.json();
+    const data = await readJson(response);
 
     if (!response.ok) {
-      const message = data.errors?.[0]?.message || data.message || 'Something went wrong';
+      const message =
+        data?.errors?.[0]?.message || data?.message || `Request failed (${response.status})`;
       throw new Error(message);
+    }
+
+    if (!data) {
+      throw new Error('The server sent an invalid response. Please try again.');
     }
 
     return data;
