@@ -6,7 +6,7 @@ A single-page auction web application where Noroff students can list items, plac
 
 ## Screenshot
 
-![BidNoroff Home Page](./public/App_screenshot.png)
+![BidNoroff Home Page](./public/App_screenshot.webp)
 
 ---
 
