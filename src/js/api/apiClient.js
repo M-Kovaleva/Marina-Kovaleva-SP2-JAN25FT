@@ -37,23 +37,24 @@ function getHeaders(includeAuth = false) {
   return headers;
 }
 
-//Fetch wrpper
+// Fetch wrapper
 /**
  * Universal fetch wrapper with error handling
  * @param {string} endpoint - API endpoint
  * @param {Object} options - Fetch options + includeAuth flag
+ * @param {boolean} [options.includeAuth] - Add the Authorization header
+ * @param {Object} [options.headers] - Extra headers, merged with the default ones
  * @returns {Promise<Object>} - API response data
  */
 async function apiFetch(endpoint, options = {}) {
   const url = `${API_BASE_URL}${endpoint}`;
 
-  const config = {
-    ...options,
-    headers: getHeaders(options.includeAuth),
-  };
+  const { includeAuth = false, headers = {}, ...fetchOptions } = options;
 
-  // Remove custom property before fetch
-  delete config.includeAuth;
+  const config = {
+    ...fetchOptions,
+    headers: { ...getHeaders(includeAuth), ...headers },
+  };
 
   try {
     const response = await fetch(url, config);
