@@ -40,6 +40,7 @@ function getElements() {
     retryBtn: document.getElementById('retry-btn'),
     resetFilters: document.getElementById('reset-filters'),
     loadMoreContainer: document.getElementById('load-more-container'),
+    countFooter: document.getElementById('total-count'),
   };
 }
 
@@ -98,11 +99,15 @@ function showEmpty() {
   els.errorState?.classList.add('hidden');
   els.emptyState?.classList.remove('hidden');
   hideLoadMore();
+  // Nothing found: hide the result counts, the empty state has its own "Clear all filters" button
+  els.searchInfo?.classList.add('hidden');
+  els.countFooter?.classList.add('hidden');
 }
 
 function showListings(listings) {
   els.emptyState?.classList.add('hidden');
   els.errorState?.classList.add('hidden');
+  els.countFooter?.classList.remove('hidden');
   els.grid.innerHTML = createListingCards(listings);
 }
 
